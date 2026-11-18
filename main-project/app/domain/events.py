@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 MAX_PAYLOAD_BYTES = 64 * 1024 # 64 KB
 
-@dataclass
+@dataclass(frozen=True)
 class EventInput:
     external_id: str
     event_type: str
