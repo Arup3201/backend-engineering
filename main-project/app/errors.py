@@ -20,3 +20,9 @@ class ConflictError(AppError):
 class NotFoundError(AppError):
     def __init__(self, safe_message):
         super().__init__("NOT_FOUND_ERROR", safe_message)
+
+# This should ideally stop application from running unlike
+# AppError that will be handled during runtime
+class ConfigurationError(Exception):
+    def __init__(self, safe_message):
+        super().__init__(safe_message)
