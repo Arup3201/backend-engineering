@@ -1,4 +1,4 @@
-from app.logging_config import JSONFormatter
+from app.logging_config import JSONFormatter, configure_logging
 import json
 import logging
 
@@ -65,3 +65,15 @@ def test_json_formatter_escaping():
     data = json.loads(result)
 
     assert data["message"] == 'Invalid event: "Missing ID"'
+
+def test_double_configure_logging():
+    configure_logging("INFO")
+    configure_logging("DEBUG")
+
+    logger = logging.getLogger("app")
+
+    assert len(logger.handlers) == 1
+    assert isinstance(logger.handlers[0].formatter, JSONFormatter)
+    assert logger.handlers[0].level == logging.DEBUG
+    assert logger.level == logging.DEBUG
+    assert logger.propagate == False

@@ -15,3 +15,29 @@ class JSONFormatter(logging.Formatter):
             "message": record.getMessage()
         }
         return json.dumps(record_dict)
+
+log_level_mapping = {
+    "DEBUG": logging.DEBUG,
+    "INFO": logging.INFO,
+    "WARNING": logging.WARNING,
+    "ERROR": logging.ERROR,
+    "CRITICAL": logging.CRITICAL
+}
+
+# level should be Settings.log_level after validation 
+# in Settings.from_env()
+def configure_logging(level: str = "INFO") -> None:
+    logger = logging.getLogger("app")
+    logger.propagate = False
+
+    for handler in logger.handlers[:]:
+        logger.removeHandler(handler)
+        handler.close()
+    
+    stream_handler = logging.StreamHandler()
+    formatter = JSONFormatter()
+    stream_handler.setFormatter(formatter)
+    stream_handler.setLevel(log_level_mapping[level])
+    logger.setLevel(log_level_mapping[level])
+    
+    logger.addHandler(stream_handler)
