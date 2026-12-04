@@ -1,7 +1,7 @@
-from app.errors import ValidationError
-from app.logging_config import configure_logging
 import logging
 
+from app.errors import ValidationError
+from app.logging_config import configure_logging
 
 configure_logging("DEBUG")
 logger = logging.getLogger("app.event")

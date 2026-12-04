@@ -1,5 +1,6 @@
 import pytest
 from app.domain.events import parse_event
+from app.errors import ValidationError
 
 
 def test_empty_identifier():
@@ -8,7 +9,7 @@ def test_empty_identifier():
         "event_type": "invoice.paid",
         "payload": {"invoice_id":123}
     }
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(ValidationError) as excinfo:
         parse_event(event)
 
     assert "external_id can't be empty" in str(excinfo.value)
@@ -19,7 +20,7 @@ def test_identifier_with():
         "event_type": "invoice.paid",
         "payload": {"invoice_id":123}
     }
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(ValidationError) as excinfo:
         parse_event(event)
 
     assert "external_id is more than 128 length" in str(excinfo.value)
@@ -30,7 +31,7 @@ def test_list_payload():
         "event_type": "invoice.paid",
         "payload": ["invoice_id", 123]
     }
-    with pytest.raises(TypeError) as excinfo:
+    with pytest.raises(ValidationError) as excinfo:
         parse_event(event)
 
     assert "payload needs to be a dictionary" in str(excinfo.value)
@@ -42,7 +43,7 @@ def test_unknown_field():
         "extra": 123, 
         "payload": {"invoice_id":123}
     }
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(ValidationError) as excinfo:
         parse_event(event)
 
     assert "unknown keys are not allowed in the data dictionary" in str(excinfo.value)
@@ -93,7 +94,7 @@ def test_payload_over_64KB_is_rejected():
         "event_type": "invoice.paid",
         "payload": {"data": "a"*(64*1024-10)}
     }
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(ValidationError) as excinfo:
         parse_event(event)
 
     assert "payload byte length exceeds 64.00 KB" in str(excinfo.value)

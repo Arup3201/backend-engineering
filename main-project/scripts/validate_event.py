@@ -1,11 +1,12 @@
 import json
 import logging
+import os
 import sys
 
+from app.config import Settings
 from app.domain.events import parse_event
 from app.errors import AppError
 from app.logging_config import configure_logging
-
 
 logger = logging.getLogger("app.event")
 
@@ -30,14 +31,15 @@ def main(argv=None) -> int:
         return 0
     except AppError as err:
         logger.warning(err.safe_message, extra={"error_code": err.code})
-    except:
+    except Exception:
         logger.exception("Something unexpected happened!", extra={"error_code": "UNEXPECTED_ERROR"})
     return 2
 
 if __name__=="__main__":
+    Settings.from_env(os.env)
     configure_logging("INFO")
     if len(sys.argv) < 2:
         print("Missing one argument: python -m scripts.validate_event event.json")
         sys.exit(1)
     
-    print(main(sys.argv))
+    sys.exit(main(sys.argv))

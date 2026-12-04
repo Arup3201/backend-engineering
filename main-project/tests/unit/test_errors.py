@@ -1,4 +1,5 @@
-from app.errors import AppError, ValidationError, ConflictError, NotFoundError
+from app.errors import AppError, ConflictError, NotFoundError, ValidationError
+
 
 def test_ValidationError():
     error = ValidationError("Invalid event ID")
@@ -28,7 +29,7 @@ def test_NotFoundError():
     assert isinstance(error, NotFoundError)
     assert isinstance(error, AppError)
 
-    assert error.code == "NOTFOUND_ERROR"
+    assert error.code == "NOT_FOUND_ERROR"
     assert error.safe_message == "Event not found"
     assert str(error) == "Event not found"
     assert len(error.args) == 2

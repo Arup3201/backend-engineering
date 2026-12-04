@@ -1,6 +1,7 @@
-from app.errors import ValidationError
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
+
+from app.errors import ValidationError
 
 MAX_PAYLOAD_BYTES = 64 * 1024 # 64 KB
 

@@ -1,5 +1,6 @@
-from app.errors import ConfigurationError
 from dataclasses import dataclass
+
+from app.errors import ConfigurationError
 
 APP_ENVS = ["local", "test", "cloud"]
 LOG_LEVELS = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -32,7 +33,7 @@ class Settings:
         if "LOG_LEVEL" not in environ:
             log_level = "INFO"
         elif not is_string(environ.get("LOG_LEVEL")):
-            raise ConfigurationError(f"LOG_LEVEL must be a string")
+            raise ConfigurationError("LOG_LEVEL must be a string")
         else:
             normalized_log_level = normalize_log_level(environ["LOG_LEVEL"])
             if normalized_log_level not in LOG_LEVELS:

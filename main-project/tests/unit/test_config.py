@@ -1,7 +1,8 @@
+from dataclasses import FrozenInstanceError
+
+import pytest
 from app.config import Settings
 from app.errors import ConfigurationError
-from dataclasses import FrozenInstanceError
-import pytest
 
 
 def test_from_env():
@@ -19,7 +20,7 @@ def test_from_env_all_env_levels():
     env_levels = ["local", "test", "cloud"]
     for env_level in env_levels:
         settings = Settings.from_env({
-            "APP_ENV": "test",
+            "APP_ENV": env_level,
             "LOG_LEVEL": "INFO"
         })        
         assert settings.app_env == env_level
@@ -46,9 +47,8 @@ def test_from_env_ConfigurationError(subtests):
     ]
 
     for invalid_value in invalid_values:
-        with subtests.test():
-            with pytest.raises(ConfigurationError):
-                Settings.from_env(invalid_value)
+        with subtests.test(), pytest.raises(ConfigurationError):
+            Settings.from_env(invalid_value)
 
 def test_from_env_default_log_level():
     settings = Settings.from_env({

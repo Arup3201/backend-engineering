@@ -1,6 +1,7 @@
-from app.logging_config import JSONFormatter, configure_logging
 import json
 import logging
+
+from app.logging_config import JSONFormatter, configure_logging
 
 
 def test_json_formatter_info():
