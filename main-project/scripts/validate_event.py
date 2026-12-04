@@ -29,7 +29,7 @@ def main(argv=None) -> int:
         logger.info(f"payload byte count: {len(event_input.payload_bytes)}")
         return 0
     except AppError as err:
-        logger.info(err.safe_message, extra={"error_code": err.code})
+        logger.warning(err.safe_message, extra={"error_code": err.code})
     except:
         logger.exception("Something unexpected happened!", extra={"error_code": "UNEXPECTED_ERROR"})
     return 2
