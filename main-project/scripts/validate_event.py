@@ -3,6 +3,7 @@ import logging
 import sys
 
 from app.domain.events import parse_event
+from app.errors import AppError
 from app.logging_config import configure_logging
 
 
@@ -21,11 +22,17 @@ def main(argv=None) -> int:
         json_text = file.read()
 
     event = json.loads(json_text)
-    event_input = parse_event(event)
-    logger.info(f"external_id: {event_input.external_id}")
-    logger.info(f"event_type: {event_input.event_type}")
-    logger.info(f"payload byte count: {len(event_input.payload_bytes)}")
-    return 0
+    try:
+        event_input = parse_event(event)
+        logger.info(f"external_id: {event_input.external_id}")
+        logger.info(f"event_type: {event_input.event_type}")
+        logger.info(f"payload byte count: {len(event_input.payload_bytes)}")
+        return 0
+    except AppError as err:
+        logger.info(err.safe_message, extra={"error_code": err.code})
+    except:
+        logger.exception("Something unexpected happened!", extra={"error_code": "UNEXPECTED_ERROR"})
+    return 2
 
 if __name__=="__main__":
     configure_logging("INFO")

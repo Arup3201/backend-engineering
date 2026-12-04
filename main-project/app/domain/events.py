@@ -1,5 +1,6 @@
-import json
+from app.errors import ValidationError
 from dataclasses import dataclass
+import json
 
 MAX_PAYLOAD_BYTES = 64 * 1024 # 64 KB
 
@@ -17,26 +18,26 @@ def parse_event(data: dict) -> EventInput:
     external_id = data.get("external_id")
     event_type = data.get("event_type")
     if not external_id:
-        raise ValueError("external_id can't be empty")
+        raise ValidationError("external_id can't be empty")
     if not event_type:
-        raise ValueError("event_type can't be empty")
+        raise ValidationError("event_type can't be empty")
 
     if len(external_id)>128:
-        raise ValueError("external_id is more than 128 length")
+        raise ValidationError("external_id is more than 128 length")
     if len(event_type)>100:
-        raise ValueError("event_type is more than 100 length")
+        raise ValidationError("event_type is more than 100 length")
 
     allowed_keys = ["external_id", "event_type", "payload"]
     if len(data.keys()) != len(allowed_keys):
-        raise ValueError("unknown keys are not allowed in the data dictionary")
+        raise ValidationError("unknown keys are not allowed in the data dictionary")
 
     payload = data.get("payload")
     if not isinstance(payload, dict):
-        raise TypeError("payload needs to be a dictionary")
+        raise ValidationError("payload needs to be a dictionary")
 
     serialized_payload = json.dumps(payload, separators=(',', ':')).encode('UTF-8')
     if len(serialized_payload) > MAX_PAYLOAD_BYTES:
-        raise ValueError(f"payload byte length exceeds {MAX_PAYLOAD_BYTES/1024:.2f} KB")
+        raise ValidationError(f"payload byte length exceeds {MAX_PAYLOAD_BYTES/1024:.2f} KB")
 
     return EventInput(
         external_id=external_id,
