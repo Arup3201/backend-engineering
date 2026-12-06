@@ -77,4 +77,4 @@ def test_double_configure_logging():
     assert isinstance(logger.handlers[0].formatter, JSONFormatter)
     assert logger.handlers[0].level == logging.DEBUG
     assert logger.level == logging.DEBUG
-    assert logger.propagate == False
+    assert not logger.propagate

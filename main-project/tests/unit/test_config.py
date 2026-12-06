@@ -14,7 +14,7 @@ def test_from_env():
     assert isinstance(settings, Settings)
     assert settings.app_env == "test"
     assert settings.log_level == "INFO"
-    assert settings.database_url == None
+    assert settings.database_url is None
 
 def test_from_env_all_env_levels():
     env_levels = ["local", "test", "cloud"]
@@ -98,13 +98,13 @@ def test_settings_is_immutable():
     with pytest.raises(FrozenInstanceError):
         settings.app_env = "production"
 
-class TestSettings(Settings):
+class SettingsTest(Settings):
     pass
 
 def test_from_env_returns_corresponding_cls():
-    test_settings = TestSettings.from_env({
+    test_settings = SettingsTest.from_env({
         "APP_ENV": "test",
         "LOG_LEVEL": "INFO"
     })
 
-    assert isinstance(test_settings, TestSettings)
+    assert isinstance(test_settings, SettingsTest)
